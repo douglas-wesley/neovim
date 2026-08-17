@@ -49,9 +49,13 @@ return {
             ["r"] = "rename",
             ["m"] = function(node)
               local path = node and node.file
-              if not path then return end
+              if not path then
+                return
+              end
               vim.ui.input({ prompt = "Move to: ", default = path }, function(dest)
-                if not dest or dest == "" or dest == path then return end
+                if not dest or dest == "" or dest == path then
+                  return
+                end
                 local ok, err = vim.uv.fs_rename(path, dest)
                 if not ok then
                   vim.notify("Erro ao mover: " .. tostring(err), vim.log.levels.ERROR)
